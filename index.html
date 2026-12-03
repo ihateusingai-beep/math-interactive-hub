@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="google" content="notranslate" />
+  <meta name="googlebot" content="notranslate" />
+  <meta name="theme-color" content="#426eb4" />
+  <meta name="description" content="將軍澳培智學校數學互動練習連結總匯（同事用）" />
+  <title>數學互動練習｜將軍澳培智學校</title>
+  <!-- BUILD: math-cpd-hub-4strand-v1-2026-12-03 -->
+  <style>
+    :root {
+      --bg: #e8f3fc;
+      --surface: #ffffff;
+      --ink: #4a5563;
+      --ink-strong: #2f3b4c;
+      --muted: #6b7785;
+      --line: #c9dced;
+      --line-soft: #dceaf5;
+      --accent: #426eb4;
+      --accent-2: #3a63a4;
+      --accent-soft: #99c6dd;
+      --accent-wash: #e5f3ff;
+      --accent-ink: #2f4f8a;
+      --shadow: 0 10px 28px rgba(66, 110, 180, 0.10);
+      --radius: 16px;
+      --font: Arial, "微軟正黑體", "Microsoft JhengHei", "PingFang HK", "Noto Sans TC", "Open Sans", sans-serif;
+      --z-nav: 20;
+      --z-skip: 40;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      color: var(--ink);
+      min-height: 100dvh;
+      background:
+        radial-gradient(1200px 480px at 12% -10%, rgba(153, 198, 221, 0.45), transparent 60%),
+        radial-gradient(900px 420px at 100% 0%, rgba(66, 110, 180, 0.12), transparent 55%),
+        linear-gradient(180deg, var(--bg) 0%, #f5f9fc 42%, #eef4f9 100%);
+      -webkit-user-select: text;
+      user-select: text;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; text-decoration: none; }
+    button {
+      font: inherit;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      color: inherit;
+    }
+    img { display: block; max-width: 100%; }
+    :focus-visible {
+      outline: 3px solid rgba(66, 110, 180, 0.55);
+      outline-offset: 3px;
+    }
+
+    .skip {
+      position: absolute;
+      left: 1rem;
+      top: 0.75rem;
+      z-index: var(--z-skip);
+      transform: translateY(-140%);
+      padding: 0.55rem 0.9rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow);
+    }
+    .skip:focus { transform: translateY(0); outline: none; }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: min(1180px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 1.15rem 0 3rem;
+    }
+
+    header.hero {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.55rem;
+      margin-bottom: 1.1rem;
+      padding: 1.05rem 1.2rem 1.15rem;
+      background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,255,255,0.88));
+      border: 1px solid var(--line-soft);
+      border-radius: 18px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), var(--shadow);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+      width: 100%;
+    }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      flex: 0 0 auto;
+      border-radius: 8px;
+      background: #fff;
+    }
+    .brand-text { min-width: 0; }
+    .school-name {
+      margin: 0;
+      font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--accent-ink);
+    }
+    .hero-tag {
+      margin: 0.15rem 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .search-row {
+      width: 100%;
+      margin-top: 0.15rem;
+    }
+    .search-row input {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.65rem 0.95rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink-strong);
+      font: inherit;
+      font-weight: 600;
+      outline: none;
+    }
+    .search-row input:focus {
+      border-color: #9cbcde;
+      box-shadow: 0 0 0 3px rgba(66, 110, 180, 0.15);
+    }
+    .search-row input::placeholder { color: #93a4b5; font-weight: 500; }
+
+    .toolbar {
+      position: sticky;
+      top: 0.55rem;
+      z-index: var(--z-nav);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.4rem;
+      margin-bottom: 1.05rem;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(66, 110, 180, 0.06);
+    }
+    .tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0 0.95rem;
+      border-radius: 10px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.94rem;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .tab-dot {
+      width: 0.48rem;
+      height: 0.48rem;
+      border-radius: 50%;
+      background: var(--cat, #8aa0b5);
+      flex: 0 0 auto;
+    }
+    .tab:hover {
+      background: var(--accent-wash);
+      color: var(--accent-ink);
+    }
+    .tab.active {
+      background: var(--accent-wash);
+      color: var(--accent-ink);
+      border-color: #b7d2ea;
+    }
+
+    .tab[data-id="number"], .card[data-cat="number"] { --cat: #3f8a5c; }
+    .tab[data-id="measure"], .card[data-cat="measure"] { --cat: #426eb4; }
+    .tab[data-id="shape"], .card[data-cat="shape"] { --cat: #b87a2b; }
+    .tab[data-id="data"], .card[data-cat="data"] { --cat: #6d629e; }
+    .tab[data-id="all"] { --cat: #6b7f94; }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 0.1rem 0 0.85rem;
+      padding: 0 0.1rem;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent-ink);
+    }
+    .count { display: none; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(66, 110, 180, 0.07);
+      transition: box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover {
+      border-color: #b7d2e8;
+      box-shadow: 0 10px 24px rgba(66, 110, 180, 0.12);
+    }
+
+    .thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background:
+        linear-gradient(145deg, color-mix(in srgb, var(--cat, #426eb4) 18%, #e8f3fc), #f7fbfe);
+      overflow: hidden;
+    }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .thumb-fallback {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      gap: 0.35rem;
+      padding: 1rem;
+      text-align: center;
+    }
+    .thumb-fallback .big {
+      font-size: clamp(1.4rem, 3vw, 1.85rem);
+      font-weight: 800;
+      color: var(--cat, var(--accent-ink));
+      line-height: 1.2;
+    }
+    .thumb-fallback .sub {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .body {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      gap: 0.85rem;
+      padding: 0.95rem 1rem 1rem;
+      min-height: 0;
+    }
+    .copy { display: grid; gap: 0.3rem; align-content: start; }
+    .cat-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .cat-line .tab-dot {
+      width: 0.42rem;
+      height: 0.42rem;
+    }
+    .title {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.4;
+      font-weight: 800;
+      color: var(--ink-strong);
+    }
+    .desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .author {
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.7rem;
+      align-items: center;
+    }
+    .open-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 1rem;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+    .open-btn:hover { background: var(--accent-2); }
+
+    .qr-box {
+      width: 84px;
+      height: 84px;
+      padding: 6px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+    .qr-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      padding: 2.4rem 1.2rem;
+      text-align: center;
+      color: var(--muted);
+      background: rgba(255,255,255,0.72);
+      border: 1px dashed #c5d8e8;
+      border-radius: var(--radius);
+      font-weight: 600;
+    }
+
+    footer.note {
+      margin-top: 1.6rem;
+      padding: 0.2rem 0.15rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        width: min(100% - 1.05rem, 100%);
+        padding-top: 0.85rem;
+        padding-bottom: 2.2rem;
+      }
+      header.hero {
+        padding: 0.9rem 1rem;
+        border-radius: 14px;
+      }
+      .toolbar {
+        border-radius: 12px;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .toolbar::-webkit-scrollbar { display: none; }
+      .tab { white-space: nowrap; flex: 0 0 auto; }
+      .grid { grid-template-columns: 1fr; gap: 0.9rem; }
+      .actions { grid-template-columns: 1fr; }
+      .qr-box {
+        width: 96px;
+        height: 96px;
+        justify-self: start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .toolbar { position: static; box-shadow: none; }
+      .card { break-inside: avoid; box-shadow: none; }
+      .search-row { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#grid">跳至練習列表</a>
+  <div class="wrap">
+    <header class="hero">
+      <div class="brand">
+        <img
+          class="brand-logo"
+          src="https://www.puichi.edu.hk/it-school/php/webcms/files/upload/tinymce//1a__pui_chi_logo_png_1791177564.png"
+          alt=""
+          width="44"
+          height="44"
+        />
+        <div class="brand-text">
+          <p class="school-name" id="schoolName">將軍澳培智學校 · 數學互動練習</p>
+          <p class="hero-tag" id="heroTag">按四範疇開啟 · 可掃 QR</p>
+        </div>
+      </div>
+      <div class="search-row">
+        <label class="sr-only" for="q" style="position:absolute;left:-9999px">搜尋</label>
+        <input id="q" type="search" placeholder="搜：加減、時鐘、左右、貨幣…" autocomplete="off" />
+      </div>
+    </header>
+
+    <nav class="toolbar" id="tabs" aria-label="數學四範疇"></nav>
+
+    <div class="section-head">
+      <h2 id="sectionTitle">全部</h2>
+      <div class="count" id="sectionCount"></div>
+    </div>
+
+    <main class="grid" id="grid" aria-live="polite"></main>
+
+    <footer class="note">將軍澳培智學校電腦科 · 資源整理自進修連結</footer>
+  </div>
+
+  <script>
+    /* =========================================================
+       只改呢度（LINKS_DATA）— 日後加 link：揀範疇 → 加一物件
+       visible: false = 預留，頁面唔顯示
+       thumb: 可填圖片網址，或留空
+       author: 來源（EPH / GeoGebra / Gmath）
+       ========================================================= */
+    const LINKS_DATA = {
+      school: "將軍澳培智學校 · 數學互動練習",
+      tagline: "按四範疇開啟 · 可掃 QR",
+      categories: [
+        {
+          id: "number",
+          name: "數",
+          visible: true,
+          games: [
+            {
+              title: "20以內的數",
+              url: "https://ephpmaths.ephhk.com/ebook/Tools/numbers-in-20/index.html",
+              thumb: "",
+              author: "EPH",
+              desc: "認識 20 以內的數"
+            },
+            {
+              title: "18以內的加減",
+              url: "https://ephpmaths.ephhk.com/ebook/Tools/add_sub_18/index.html",
+              thumb: "",
+              author: "EPH",
+              desc: "18 以內加減練習"
+            },
+            {
+              title: "10的分解和合成",
+              url: "https://ephpmaths.ephhk.com/ebook/Tools/numberten/index.html",
+              thumb: "",
+              author: "EPH",
+              desc: "10 的分合"
+            },
+            {
+              title: "十行表",
+              url: "https://ephpmaths.ephhk.com/ebook/Tools/tenline/index.html",
+              thumb: "",
+              author: "EPH",
+              desc: "十行表操作"
+            },
+            {
+              title: "算柱",
+              url: "https://ephpmaths.ephhk.com/ebook/Tools/abacus/index.html",
+              thumb: "",
+              author: "EPH",
+              desc: "算柱工具"
+            },
+            {
+              title: "數棒",
+              url: "https://ephpmaths.ephhk.com/ebook/Tools/numberrods/index.html",
+              thumb: "",
+              author: "EPH",
+              desc: "數棒工具"
+            },
+            {
+              title: "加法和減法（算柱）",
+              url: "https://www.geogebra.org/m/fWvvhadn",
+              thumb: "",
+              author: "GeoGebra",
+              desc: "算柱加減"
+            },
+            {
+              title: "多位數（數位卡）",
+              url: "https://www.geogebra.org/m/hmragw7v",
+              thumb: "",
+              author: "GeoGebra",
+              desc: "數位卡認識多位數"
+            },
+            {
+              title: "Gmath",
+              url: "https://www.gmath.hk/home",
+              thumb: "",
+              author: "Gmath",
+              desc: "數學學習平台首頁"
+            }
+          ]
+        },
+        {
+          id: "measure",
+          name: "度量",
+          visible: true,
+          games: [
+            {
+              title: "製作月曆",
+              url: "https://ephpmaths.ephhk.com/ebook/Tools/calendar/index.html",
+              thumb: "",
+              author: "EPH",
+              desc: "月曆工具"
+            },
+            {
+              title: "時鐘",
+              url: "https://ephpmaths.ephhk.com/ebook/Tools/clock/index.html",
+              thumb: "",
+              author: "EPH",
+              desc: "時鐘讀寫"
+            },
+            {
+              title: "貨幣",
+              url: "https://ephpmaths.ephhk.com/ebook/Tools/currency/index.html",
+              thumb: "",
+              author: "EPH",
+              desc: "貨幣認識"
+            },
+            {
+              title: "磅",
+              url: "https://ephpmaths.ephhk.com/ebook/Tools/scale/index.html",
+              thumb: "",
+              author: "EPH",
+              desc: "磅秤工具"
+            },
+            {
+              title: "量杯",
+              url: "https://ephpmaths.ephhk.com/ebook/Tools/measuringglass/index.html",
+              thumb: "",
+              author: "EPH",
+              desc: "量杯工具"
+            },
+            {
+              title: "長度的量度（厘米）",
+              url: "https://www.geogebra.org/m/HrUCpwxG",
+              thumb: "",
+              author: "GeoGebra",
+              desc: "厘米量度"
+            },
+            {
+              title: "製作鐘面",
+              url: "https://www.geogebra.org/m/by46dq9s",
+              thumb: "",
+              author: "GeoGebra",
+              desc: "鐘面製作"
+            }
+          ]
+        },
+        {
+          id: "shape",
+          name: "圖形與空間",
+          visible: true,
+          games: [
+            {
+              title: "七巧板",
+              url: "https://ephpmaths.ephhk.com/ebook/Tools/tangram/index.html",
+              thumb: "",
+              author: "EPH",
+              desc: "七巧板"
+            },
+            {
+              title: "釘板",
+              url: "https://ephpmaths.ephhk.com/ebook/Tools/geoboard/index.html",
+              thumb: "",
+              author: "EPH",
+              desc: "釘板圖形"
+            },
+            {
+              title: "幾何條",
+              url: "https://ephpmaths.ephhk.com/ebook/Tools/geostrip/index.html",
+              thumb: "",
+              author: "EPH",
+              desc: "幾何條"
+            },
+            {
+              title: "方格紙",
+              url: "https://ephpmaths.ephhk.com/ebook/Tools/graphpaper/index.html",
+              thumb: "",
+              author: "EPH",
+              desc: "方格紙"
+            },
+            {
+              title: "頂和棱",
+              url: "https://ephpmaths.ephhk.com/ebook/Tools/vertexedgeface/index.html",
+              thumb: "",
+              author: "EPH",
+              desc: "頂、棱、面"
+            },
+            {
+              title: "摺紙圖樣",
+              url: "https://ephpmaths.ephhk.com/ebook/Tools/Net/index.html",
+              thumb: "",
+              author: "EPH",
+              desc: "立體摺紙網"
+            },
+            {
+              title: "對稱圖形",
+              url: "https://ephpmaths.ephhk.com/ebook/Tools/symmetry/index.html",
+              thumb: "",
+              author: "EPH",
+              desc: "對稱"
+            },
+            {
+              title: "相對位置（左和右）",
+              url: "https://www.geogebra.org/m/hqz8undv",
+              thumb: "",
+              author: "GeoGebra",
+              desc: "左／右"
+            },
+            {
+              title: "相對位置（上和下）",
+              url: "https://www.geogebra.org/m/bwmsqbvt",
+              thumb: "",
+              author: "GeoGebra",
+              desc: "上／下"
+            },
+            {
+              title: "相對位置（上下左右）",
+              url: "https://www.geogebra.org/m/PCvTfzAq",
+              thumb: "",
+              author: "GeoGebra",
+              desc: "上下左右"
+            },
+            {
+              title: "四個方向",
+              url: "https://www.geogebra.org/m/QKvQmFxm",
+              thumb: "",
+              author: "GeoGebra",
+              desc: "東南西北"
+            },
+            {
+              title: "角的類別",
+              url: "https://www.geogebra.org/m/b8py6sqe",
+              thumb: "",
+              author: "GeoGebra",
+              desc: "角的分類"
+            }
+          ]
+        },
+        {
+          id: "data",
+          name: "數據處理",
+          visible: true,
+          games: [
+            {
+              title: "象形圖",
+              url: "https://ephpmaths.ephhk.com/ebook/Tools/pictogram/index.html",
+              thumb: "",
+              author: "EPH",
+              desc: "象形圖"
+            },
+            {
+              title: "棒形圖",
+              url: "https://ephpmaths.ephhk.com/ebook/Tools/bargraph/index.html",
+              thumb: "",
+              author: "EPH",
+              desc: "棒形圖"
+            }
+          ]
+        }
+      ]
+    };
+    /* ===================== 以上係資料區 ===================== */
+
+    const state = { active: "all", q: "" };
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+    function qrUrl(target) {
+      return "https://api.qrserver.com/v1/create-qr-code/?size=168x168&margin=8&data=" +
+        encodeURIComponent(target);
+    }
+    function safeText(v, fallback) {
+      return (v == null || String(v).trim() === "") ? (fallback || "") : String(v);
+    }
+    function visibleCategories(data) {
+      return (data.categories || []).filter((c) => c.visible !== false);
+    }
+    function allVisibleGames(data) {
+      return visibleCategories(data).flatMap((cat) =>
+        (cat.games || []).map((g) => ({
+          ...g,
+          categoryId: cat.id,
+          categoryName: cat.name
+        }))
+      );
+    }
+    function gamesFor(data, active, q) {
+      let list = allVisibleGames(data);
+      if (active !== "all") list = list.filter((g) => g.categoryId === active);
+      const needle = String(q || "").trim().toLowerCase();
+      if (!needle) return list;
+      return list.filter((g) => {
+        const blob = [g.title, g.desc, g.author, g.categoryName, g.url]
+          .map((x) => String(x || "").toLowerCase())
+          .join(" ");
+        return blob.includes(needle);
+      });
+    }
+
+    function renderTabs(data) {
+      const tabs = $("tabs");
+      const cats = visibleCategories(data);
+      const items = [{ id: "all", name: "全部" }].concat(
+        cats.map((c) => ({ id: c.id, name: c.name }))
+      );
+      tabs.innerHTML = items.map((item) => {
+        const on = item.id === state.active;
+        return (
+          '<button type="button" class="tab' + (on ? " active" : "") +
+          '" data-id="' + escapeHtml(item.id) + '" aria-pressed="' + on + '">' +
+          '<span class="tab-dot" aria-hidden="true"></span>' +
+          escapeHtml(item.name) + "</button>"
+        );
+      }).join("");
+      tabs.querySelectorAll(".tab").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          state.active = btn.getAttribute("data-id");
+          render();
+        });
+      });
+    }
+
+    function renderCards(list) {
+      const grid = $("grid");
+      if (!list.length) {
+        grid.innerHTML = '<div class="empty">呢個分類暫時未有練習。</div>';
+        return;
+      }
+      grid.innerHTML = list.map((g) => {
+        const title = safeText(g.title, "未命名");
+        const url = safeText(g.url, "#");
+        const desc = safeText(g.desc, "");
+        const author = safeText(g.author, "");
+        const thumb = safeText(g.thumb, "");
+        const cat = safeText(g.categoryName, "");
+        const catId = safeText(g.categoryId, "");
+        const t = escapeHtml(title);
+        const u = escapeHtml(url);
+        const shortLabel = escapeHtml(title.length > 10 ? title.slice(0, 10) + "…" : title);
+
+        const thumbHtml = thumb
+          ? (
+              '<img src="' + escapeHtml(thumb) + '" alt="' + t + '" loading="lazy" ' +
+              'onerror="this.style.display=\'none\';' +
+              'var f=this.parentNode.querySelector(\'.thumb-fallback\');' +
+              'if(f) f.hidden=false;" />' +
+              '<div class="thumb-fallback" hidden>' +
+                '<div class="big">' + shortLabel + '</div>' +
+                (cat ? '<div class="sub">' + escapeHtml(cat) + '</div>' : '') +
+              '</div>'
+            )
+          : (
+              '<div class="thumb-fallback">' +
+                '<div class="big">' + shortLabel + '</div>' +
+                (cat ? '<div class="sub">' + escapeHtml(cat) + '</div>' : '') +
+              '</div>'
+            );
+
+        return (
+          '<article class="card" data-cat="' + escapeHtml(catId) + '">' +
+            '<div class="thumb">' + thumbHtml + "</div>" +
+            '<div class="body">' +
+              '<div class="copy">' +
+                (cat
+                  ? '<div class="cat-line"><span class="tab-dot" aria-hidden="true"></span>' +
+                    escapeHtml(cat) + "</div>"
+                  : "") +
+                '<h3 class="title">' + t + "</h3>" +
+                (desc ? '<p class="desc">' + escapeHtml(desc) + "</p>" : "") +
+                (author ? '<div class="author">' + escapeHtml(author) + "</div>" : "") +
+              "</div>" +
+              '<div class="actions">' +
+                '<a class="open-btn" href="' + u +
+                '" target="_blank" rel="noopener noreferrer">開啟</a>' +
+                '<div class="qr-box" title="掃碼打開">' +
+                  '<img src="' + qrUrl(url) + '" alt="' + t +
+                  ' QR" loading="lazy" />' +
+                "</div>" +
+              "</div>" +
+            "</div>" +
+          "</article>"
+        );
+      }).join("");
+    }
+
+    function renderMeta(data) {
+      const cats = visibleCategories(data);
+      $("schoolName").textContent = safeText(data.school, "數學互動練習");
+      document.title = "數學互動練習｜將軍澳培智學校";
+      const tag = $("heroTag");
+      if (tag) tag.textContent = safeText(data.tagline, "按四範疇開啟 · 可掃 QR");
+
+      const activeName =
+        state.active === "all"
+          ? "全部"
+          : ((cats.find((c) => c.id === state.active) || {}).name || "全部");
+      $("sectionTitle").textContent = activeName;
+      const count = $("sectionCount");
+      if (count) count.textContent = "";
+    }
+
+    function render() {
+      renderTabs(LINKS_DATA);
+      renderMeta(LINKS_DATA);
+      renderCards(gamesFor(LINKS_DATA, state.active, state.q));
+    }
+
+    const qEl = $("q");
+    if (qEl) {
+      qEl.addEventListener("input", function () {
+        state.q = qEl.value;
+        renderCards(gamesFor(LINKS_DATA, state.active, state.q));
+        renderMeta(LINKS_DATA);
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
